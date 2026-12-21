@@ -5,6 +5,8 @@
 flatpak_packages:
   - com.visualstudio.code
   - com.vscodium.codium
-  - com.sublimetext.three
 
-flatpak_packages_absent: []   # explicit blacklist only; never use wildcards
+# com.sublimetext.three removed: its Flathub listing is end-of-life
+# (unmaintained since 2022, a stub) — Sublime needs a different source.
+flatpak_packages_absent:
+  - com.sublimetext.three   # explicit blacklist only; never use wildcards
