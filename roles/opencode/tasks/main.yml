@@ -29,9 +29,15 @@
   failed_when: false
   changed_when: false
 
+# 2.x prints "opencode v2.6.6" while 1.x printed a bare "1.19.6"; normalize
+# before comparing so the pin match works across both output formats.
+- name: Normalize the installed opencode version string
+  ansible.builtin.set_fact:
+    opencode_installed_version: "{{ opencode_current.stdout | trim | regex_replace('^opencode v?', '') }}"
+
 - name: Determine whether opencode needs an update
   ansible.builtin.set_fact:
-    opencode_outdated: "{{ opencode_current.rc != 0 or (opencode_current.stdout | trim) != opencode_version }}"
+    opencode_outdated: "{{ opencode_current.rc != 0 or opencode_installed_version != opencode_version }}"
 
 - name: Ensure opencode download directory exists
   ansible.builtin.file:
@@ -87,4 +93,4 @@
   ansible.builtin.command: "{{ opencode_install_path }} --version"
   register: opencode_verify
   changed_when: false
-  failed_when: (opencode_verify.stdout | trim) != opencode_version
+  failed_when: (opencode_verify.stdout | trim | regex_replace('^opencode v?', '')) != opencode_version

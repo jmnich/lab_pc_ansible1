@@ -213,6 +213,9 @@ oc = role_defaults("opencode") or {}
 if oc:
     ver = oc.get("opencode_version")
     inst = binary_version("/usr/local/bin/opencode", ["--version"])
+    # opencode 2.x prints "opencode v2.6.6"; 1.x printed a bare "1.19.6".
+    if inst:
+        inst = inst.removeprefix("opencode v").removeprefix("opencode ")
     rows.append(("opencode", *mark(ver, inst)))
 
 py = role_defaults("python_system") or {}

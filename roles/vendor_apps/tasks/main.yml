@@ -29,6 +29,7 @@
   ansible.builtin.get_url:
     url: "{{ lazygit_tarball_url }}"
     dest: "{{ lazygit_tarball_dest }}"
+    checksum: "sha256:{{ lazygit_sha256 }}"
     mode: "0644"
     timeout: 120
   # Task-level keywords, NOT module arguments: get_url has no retries/delay
@@ -73,10 +74,15 @@
     name: "{{ fts_apt_deps }}"
     state: present
 
+# The checksum matters beyond tamper-proofing: the dest path is constant
+# across versions, and without it get_url would skip the download whenever
+# the file already exists — a version bump would then update only the
+# .version marker below, not the binary.
 - name: Install FTS Data Explorer binary
   ansible.builtin.get_url:
     url: "{{ fts_binary_url }}"
     dest: "{{ fts_install_path }}"
+    checksum: "sha256:{{ fts_sha256 }}"
     mode: "0755"
     timeout: 120
   # Task-level keywords, not module arguments (see the lazygit task above).
