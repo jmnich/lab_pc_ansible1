@@ -21,4 +21,4 @@ nas_credentials_file: /etc/smb-credentials-Lab131_Primary
 # _netdev and nofail keep a laptop booting normally when the NAS is absent.
 nas_mount_owner: labuser
 nas_mount_opts: >-
-  credentials={{ nas_credentials_file }},uid={{ nas_mount_owner }},gid={{ nas_mount_owner }},iocharset=utf8,vers=3.0,_netdev,nofail,soft,echo_interval=2
+  credentials={{ nas_credentials_file }},uid={{ nas_mount_owner }},gid={{ nas_mount_owner }},iocharset=utf8,vers=3.0,_netdev,nofail,soft
