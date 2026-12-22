@@ -13,14 +13,14 @@ lazygit_sha256: "a6d8b2b1e193f5a51cd69d7f33009d38842e57740a38099deb0a2865cd7c58a
 # --- FTS Data Explorer: raw binary from GitHub releases ---------------------
 # The release ships a bare ELF (no .deb/AppImage). It links against
 # X11/OpenGL, so the runtime libs are installed from apt alongside it.
-fts_release_tag: "v.26.12.0"
+fts_release_tag: "v.26.12.1"
 fts_binary_url: "https://github.com/jmnich/fts_data_explorer/releases/download/{{ fts_release_tag }}/fts_data_explorer"
 fts_install_path: /usr/local/bin/fts_data_explorer
 # SHA-256 of the bare binary, from the release's fts_data_explorer.sha256
 # sidecar (published since v.26.12.0). The get_url task passes it as
 # `checksum`, so a version bump re-downloads even though the dest path is
 # constant — without it get_url skips the download when the file exists.
-fts_sha256: "d19f9d090b7ffdb594f6425f20838281c48eaa8efbe64b072bc0024154b11b48"
+fts_sha256: "dda6ae650144b521966811a7f1357c6cfc042b6217e0fd85a300481f75ee2624"
 fts_apt_deps:
   - libopengl0
   - libglu1-mesa
@@ -28,7 +28,9 @@ fts_apt_deps:
   - libx11-6
   - libxcb1
   - libstdc++6
-  - libcurl4   # v.26.12.0 adds a built-in updater that downloads via libcurl
+# v.26.12.1 statically links the updater's curl/OpenSSL, so no libcurl4/
+# libssl deps are needed (v.26.12.0 required GLIBC_2.43 + OpenSSL 4.x and
+# would not start on Mint; v.26.12.1 needs at most GLIBC_2.34).
 
 download_headers:
   User-Agent: "Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0"
